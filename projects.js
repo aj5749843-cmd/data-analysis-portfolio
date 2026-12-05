@@ -31,5 +31,14 @@ window.PROJECTS = [
     tool: 'Power BI',
     data: 'Student records: scores, study & sleep hours, course, method',
     insight: 'Scores and study hours split almost evenly across genders (about a third each)'
+  },
+  {
+    title: 'Training Programs by Gender & Sector',
+    short: 'Training Programs',
+    image: 'images/04-training.png',
+    question: 'How are training program enrollments distributed by gender, sector and program?',
+    tool: 'Power BI',
+    data: 'Training program records by sector, program and gender',
+    insight: 'Men take 64.84% of programs (53.4K vs 29.0K for women); IT and General Administration lead'
   }
 ];
