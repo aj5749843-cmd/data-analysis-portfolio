@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Areej Al-Jabarti · Data Analysis Portfolio</title>
+<meta name="description" content="Data analysis portfolio of Areej Al-Jabarti: Power BI dashboards with the question, data and key insight behind each one.">
+<meta property="og:title" content="Areej Al-Jabarti · Data Analysis Portfolio">
+<meta property="og:description" content="My journey in data analysis, from raw numbers to clear decisions.">
+<meta property="og:image" content="images/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231F2E4D'/%3E%3Ctext x='7' y='31' font-family='Arial' font-size='18' font-weight='700' fill='white'%3EAJ%3C/text%3E%3Crect x='32' y='27' width='3' height='7' fill='%238DB6E3'/%3E%3Crect x='36.5' y='22' width='3' height='12' fill='%238DB6E3'/%3E%3Crect x='41' y='16' width='3' height='18' fill='%238DB6E3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#E9EEF5;overflow:hidden}
+body{font-family:'Inter',sans-serif;color:#1B2740;display:flex;align-items:center;justify-content:center}
+a{color:#1F2E4D;text-decoration:none}a:hover{color:#121C30}
+button{font-family:inherit;cursor:pointer}
+.sg{font-family:'Space Grotesk',sans-serif}
+#stage{width:1440px;height:810px;position:relative;overflow:hidden;background:#F6F8FB;transform-origin:center center;flex:none;box-shadow:0 30px 80px rgba(31,46,77,.18)}
+#track{display:flex;height:810px;transition:transform .9s cubic-bezier(.7,0,.3,1)}
+.slide{flex:none;width:1440px;height:810px;position:relative;overflow:hidden}
+.inner{transition:opacity .9s ease .2s,transform .9s ease .2s;opacity:0;transform:translateY(28px)}
+.slide.active .inner{opacity:1;transform:none}
+.page{padding:64px 110px 110px;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;font-size:14px;letter-spacing:1px;color:#556277;padding-bottom:18px;border-bottom:1px solid #D9E0EA}
+.btn{padding:16px 30px;border-radius:999px;font-size:17px;font-weight:500;border:0;display:inline-block}
+.btn-dark{background:#1F2E4D;color:#F6F8FB}.btn-dark:hover{color:#fff;background:#121C30}
+.btn-line{background:transparent;border:1px solid #1B2740;color:#1B2740}
+#cover img.bg{position:absolute;top:0;right:0;height:810px;width:1620px;object-fit:cover;filter:brightness(.86) contrast(1.08) saturate(1.05);transform:scale(1);transition:transform 6s ease}
+#cover.active img.bg{transform:scale(1.04)}
+.toc button{display:flex;align-items:center;gap:32px;padding:18px 0;border:0;border-bottom:1px solid #D9E0EA;background:transparent;text-align:left;color:#1B2740;width:100%}
+.toc button:hover .t{color:#5A86BE}
+.row{display:flex;padding:12px 0;border-bottom:1px solid #D9E0EA;font-size:15px}
+.row span:first-child{flex:none;width:120px;color:#556277}.row span:last-child{flex:1;font-weight:600}
+#bar{position:absolute;bottom:0;left:0;right:0;height:84px;padding:0 110px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;transition:opacity .6s ease}
+#bar.hide{opacity:0}#bar:not(.hide) .nav{pointer-events:auto}
+.nav{display:flex;gap:10px}
+.nav button{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.zoom{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(15,22,40,.88);display:none;align-items:center;justify-content:center;z-index:10;cursor:zoom-out;padding:24px}
+#lightbox.open{display:flex}#lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="track"></div>
+<div id="bar" class="hide">
+  <div style="display:flex;align-items:center;gap:14px">
+    <span data-logo="36,#1F2E4D,#FFFFFF,#8DB6E3"></span>
+    <span id="counter" class="sg" style="font-size:15px"></span>
+    <div style="width:160px;height:2px;background:#D9E0EA"><div id="progress" style="height:2px;background:#1F2E4D;width:0;transition:width .9s ease"></div></div>
+  </div>
+  <div class="nav">
+    <button id="prev" aria-label="Previous page" style="border:1px solid #B8C3D3;background:#F6F8FB"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2740" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button id="next" aria-label="Next page" style="border:0;background:#1B2740"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F6F8FB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+</div>
+<div id="lightbox" role="dialog" aria-label="Dashboard preview"><img alt=""></div>
+
+<script src="projects.js"></script>
+<script>
+(function(){
+const P = window.PROJECTS || [];
+const pad = n => (n < 10 ? '0' : '') + n;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logo = (size, bg, fg, bar) => `<svg role="img" aria-label="AJ logo" width="${size}" height="${size}" viewBox="0 0 48 48" style="flex:none;display:block"><rect width="48" height="48" rx="12" fill="${bg}"/><text x="7" y="31" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" fill="${fg}" letter-spacing="-0.5">AJ</text><rect x="32" y="27" width="3" height="7" rx="1" fill="${bar}"/><rect x="36.5" y="22" width="3" height="12" rx="1" fill="${bar}"/><rect x="41" y="16" width="3" height="18" rx="1" fill="${bar}"/></svg>`;
+const tints = ['#6B9BD1','#8A9BB8','#A8B8CF','#5A86BE','#7E9CC4','#9AAECB'];
+const FIRST_PROJECT = 4;
+const N = FIRST_PROJECT + P.length + 1;
+const head = (label, n) => `<div class="head"><span>${label}</span><span class="sg">${pad(n)}</span></div>`;
+
+let html = '';
+// 1 cover
+html += `<section class="slide" id="cover" style="background:#DCE3EC">
+<img class="bg" src="images/cover.jpg" alt="" aria-hidden="true">
+<div style="position:absolute;top:0;left:0;bottom:0;width:900px;background:linear-gradient(90deg,rgba(248,250,253,.97) 0%,rgba(248,250,253,.9) 55%,rgba(248,250,253,0) 100%)"></div>
+<div style="position:absolute;top:0;left:0;bottom:0;width:72px;background:#1F2E4D;display:flex;align-items:center;justify-content:center"><div class="sg" style="transform:rotate(-90deg);white-space:nowrap;font-size:13px;letter-spacing:6px;color:#BFD0E6">PORTFOLIO · 2026</div></div>
+<div class="inner" style="position:absolute;top:0;left:72px;bottom:0;width:760px;padding:64px 0 64px 80px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:16px">${logo(52,'#1F2E4D','#FFFFFF','#8DB6E3')}<div style="display:flex;flex-direction:column;gap:4px"><span class="sg" style="font-size:16px;font-weight:700;letter-spacing:.5px">AREEJ AL-JABARTI</span><span style="font-size:12px;letter-spacing:3px;color:#3A4760;font-weight:500">DATA ANALYSIS · VOL. 01</span></div></div>
+<div style="display:flex;flex-direction:column;gap:26px"><div style="width:64px;height:4px;background:#6B9BD1"></div>
+<h1 class="sg" style="margin:0;font-size:104px;line-height:1;font-weight:700;letter-spacing:-3px">Areej<br>Al-Jabarti</h1>
+<p style="margin:0;font-size:24px;line-height:1.6;font-weight:300;color:#2E3A52;max-width:520px">My journey in data analysis, from raw numbers to clear decisions.</p></div>
+<div style="display:flex;gap:28px;align-items:center"><button class="btn btn-dark" data-go="1">Open portfolio →</button><a class="sg" href="https://linkedin.com/in/areej-aljabarti" target="_blank" rel="noopener" style="font-size:14px;color:#3A4760">linkedin.com/in/areej-aljabarti</a></div>
+</div></section>`;
+
+// 2 about
+html += `<section class="slide page">${head('ABOUT',2)}<div class="inner" style="flex:1;display:flex;gap:80px;align-items:center">
+<div style="flex:none;width:380px;height:460px;border-radius:16px;background:#1F2E4D;padding:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">${logo(160,'#FFFFFF','#1F2E4D','#6B9BD1')}<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span class="sg" style="font-size:22px;font-weight:700;color:#fff">Areej Al-Jabarti</span><span style="font-size:13px;letter-spacing:3px;color:#BFD0E6">DATA ANALYSIS</span></div></div>
+<div style="flex:1 1 0;display:flex;flex-direction:column;gap:28px"><h2 class="sg" style="margin:0;font-size:56px;font-weight:700;letter-spacing:-1px">About me</h2>
+<p style="margin:0;font-size:21px;line-height:1.8;font-weight:300;color:#3A4760">An educator with 17 years of experience, now building data analysis skills to turn numbers into clear, actionable insights. Every dashboard here starts with a real question and ends with a clear answer.</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #D9E0EA;margin-top:12px">
+<div style="padding:22px 20px 0 0"><div style="font-size:13px;color:#556277">Degree</div><div style="font-size:17px;font-weight:600;margin-top:6px">M.A. Educational Technology</div></div>
+<div style="padding:22px 20px 0;border-left:1px solid #D9E0EA"><div style="font-size:13px;color:#556277">Certification</div><div style="font-size:17px;font-weight:600;margin-top:6px">PMP</div></div>
+<div style="padding:22px 20px 0;border-left:1px solid #D9E0EA"><div style="font-size:13px;color:#556277">Course</div><div style="font-size:17px;font-weight:600;margin-top:6px">AI Fundamentals · SDAIA</div></div>
+</div></div></div></section>`;
+
+// 3 contents
+const toc = [['About me',1],['The journey',3]].concat(P.map((p,i)=>[p.short||p.title, FIRST_PROJECT+i]));
+const twoCols = toc.length > 6;
+html += `<section class="slide page">${head('CONTENTS',3)}<div class="inner" style="flex:1;display:flex;gap:80px;align-items:center">
+<h2 class="sg" style="flex:none;width:380px;margin:0;font-size:72px;font-weight:700;line-height:1.05;letter-spacing:-2px">Inside this portfolio</h2>
+<div class="toc" style="flex:1 1 0;display:grid;grid-template-columns:${twoCols?'repeat(2,minmax(0,1fr))':'1fr'};column-gap:40px">
+${toc.map((t,i)=>`<button data-go="${t[1]}"><span class="sg" style="flex:none;width:52px;font-size:${twoCols?22:28}px;font-weight:500;color:#5A86BE">${pad(i+1)}</span><span class="t" style="flex:1;font-size:${twoCols?19:24}px;font-weight:500">${esc(t[0])}</span><span class="sg" style="font-size:15px;color:#556277">p. ${pad(t[1]+1)}</span></button>`).join('')}
+</div></div></section>`;
+
+// 4 journey
+const stages = [
+ ['Understanding data','I learned to read a dataset, identify its fields and types, and frame the question before building anything.'],
+ ['Cleaning &amp; preparation','I cleaned and shaped raw data in Power Query: removing duplicates, fixing data types and handling missing values.'],
+ ['Analysis &amp; exploration','I built measures and comparisons across time, categories and customers to spot trends, gaps and outliers.'],
+ ['Dashboards &amp; storytelling','I designed interactive Power BI dashboards with filters, KPIs and clear visuals that tell the story behind the numbers.']];
+html += `<section class="slide page">${head('THE JOURNEY',4)}<div class="inner" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:56px">
+<h2 class="sg" style="margin:0;font-size:56px;font-weight:700;letter-spacing:-1px">Four milestones</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #1B2740">
+${stages.map((s,i)=>`<div style="padding:28px 28px 0 ${i?28:0}px;${i?'border-left:1px solid #D9E0EA;':''}display:flex;flex-direction:column;gap:14px"><span class="sg" style="font-size:44px;font-weight:700;color:#6B9BD1">${pad(i+1)}</span><h3 style="margin:0;font-size:22px;font-weight:600">${s[0]}</h3><p style="margin:0;font-size:16px;line-height:1.7;color:#556277">${s[1]}</p></div>`).join('')}
+</div></div></section>`;
+
+// projects
+P.forEach((p,i)=>{
+ const num = pad(i+1);
+ html += `<section class="slide page">${head('PROJECT '+num, FIRST_PROJECT+i+1)}<div class="inner" style="flex:1;display:flex;gap:56px;padding-top:36px;min-height:0">
+<div style="flex:none;width:400px;display:flex;flex-direction:column;gap:18px">
+<span class="sg" style="font-size:88px;font-weight:700;line-height:.9;color:${tints[i%tints.length]}">${num}</span>
+<h2 class="sg" style="margin:0;font-size:36px;font-weight:700;line-height:1.2">${esc(p.title)}</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#3A4760">${esc(p.question)}</p>
+<div style="display:flex;flex-direction:column;border-top:1px solid #D9E0EA">
+<div class="row"><span>Tool</span><span>${esc(p.tool)}</span></div>
+<div class="row"><span>Data</span><span>${esc(p.data)}</span></div>
+<div class="row"><span>Key insight</span><span>${esc(p.insight)}</span></div>
+</div></div>
+<div style="flex:1 1 0;align-self:flex-start;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 24px 48px rgba(31,46,77,.12)">
+<div style="height:38px;background:#E6EBF2;display:flex;align-items:center;gap:8px;padding:0 16px"><span style="width:10px;height:10px;border-radius:50%;background:#C3CCD9"></span><span style="width:10px;height:10px;border-radius:50%;background:#C3CCD9"></span><span style="width:10px;height:10px;border-radius:50%;background:#C3CCD9"></span></div>
+<img class="zoom" src="${esc(p.image)}" alt="${esc(p.title)} dashboard" loading="lazy" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff">
+</div></div></section>`;
+});
+
+// thanks
+html += `<section class="slide" style="display:flex"><div class="inner" style="flex:1 1 0;padding:64px 110px 110px;display:flex;flex-direction:column;justify-content:center;gap:28px">
+<div style="width:64px;height:4px;background:#6B9BD1"></div>
+<h2 class="sg" style="margin:0;font-size:96px;font-weight:700;line-height:1;letter-spacing:-3px">Thank you</h2>
+<p style="margin:0;font-size:22px;line-height:1.7;font-weight:300;color:#3A4760;max-width:560px">The journey continues. I'd love to connect and exchange ideas about data.</p>
+<div style="display:flex;gap:12px"><a class="btn btn-dark" href="https://linkedin.com/in/areej-aljabarti" target="_blank" rel="noopener">LinkedIn</a><button class="btn btn-line" data-go="0">Back to cover</button></div></div>
+<div style="flex:none;width:420px;height:810px;background:#1F2E4D;padding:64px;display:flex;flex-direction:column;justify-content:flex-end"><div style="display:flex;flex-direction:column;gap:24px">${logo(88,'#FFFFFF','#1F2E4D','#6B9BD1')}<div class="sg" style="font-size:14px;letter-spacing:3px;color:#BFD0E6">THANK YOU · 2026</div></div></div></section>`;
+
+const track = document.getElementById('track');
+track.style.width = (N*1440)+'px';
+track.innerHTML = html;
+document.querySelectorAll('[data-logo]').forEach(el=>{const a=el.dataset.logo.split(',');el.outerHTML=logo(+a[0],a[1],a[2],a[3]);});
+const slides = track.querySelectorAll('.slide');
+const bar = document.getElementById('bar');
+
+let page = 0;
+function go(i){
+  page = Math.max(0, Math.min(N-1, i));
+  track.style.transform = `translateX(${-page*1440}px)`;
+  slides.forEach((s,k)=>s.classList.toggle('active', k===page));
+  bar.classList.toggle('hide', page===0);
+  document.getElementById('counter').textContent = pad(page+1)+' / '+pad(N);
+  document.getElementById('progress').style.width = Math.round((page+1)/N*100)+'%';
+  if (location.hash !== '#'+(page+1)) history.replaceState(null,'','#'+(page+1));
+}
+document.addEventListener('click', e=>{
+  const g = e.target.closest('[data-go]'); if (g) { go(+g.dataset.go); return; }
+  const z = e.target.closest('img.zoom'); if (z) { const lb=document.getElementById('lightbox'); lb.querySelector('img').src=z.src; lb.classList.add('open'); return; }
+  if (e.target.closest('#lightbox')) document.getElementById('lightbox').classList.remove('open');
+});
+document.getElementById('next').onclick = ()=>go(page+1);
+document.getElementById('prev').onclick = ()=>go(page-1);
+document.addEventListener('keydown', e=>{
+  if (e.key==='ArrowRight'||e.key==='PageDown') go(page+1);
+  else if (e.key==='ArrowLeft'||e.key==='PageUp') go(page-1);
+  else if (e.key==='Escape') document.getElementById('lightbox').classList.remove('open');
+});
+let sx=null;
+document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(page+(d<0?1:-1));sx=null});
+
+const stage = document.getElementById('stage');
+function fit(){ const s=Math.min(window.innerWidth/1440, window.innerHeight/810); stage.style.transform=`scale(${s})`; }
+window.addEventListener('resize', fit); fit();
+const start = parseInt(location.hash.slice(1),10);
+go(isNaN(start)?0:start-1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+// ============================================================
+//  PROJECTS — to add a new dashboard:
+//  1) put its screenshot in the images/ folder
+//  2) copy one block below, paste it at the end, and edit it
+//  The contents page, page numbers and navigation update by themselves.
+// ============================================================
+window.PROJECTS = [
+  {
+    title: 'Sales Performance Dashboard',
+    short: 'Sales Performance',
+    image: 'images/01-sales.png',
+    question: 'Where do sales come from? A view of revenue by channel, city, customer type, gender, product and month.',
+    tool: 'Power BI',
+    data: 'Sales records by channel, city, customer & product',
+    insight: 'Online drives 93% of sales (92M vs 7M in store)'
+  },
+  {
+    title: 'Social Media Sentiment Analysis',
+    short: 'Sentiment Analysis',
+    image: 'images/02-sentiment.png',
+    question: 'How does tweet sentiment shift by hour and weekday, and who are the most active users?',
+    tool: 'Power BI',
+    data: '1.59M tweets labeled positive / negative',
+    insight: 'Sentiment splits almost evenly: 50.06% negative vs 49.94% positive'
+  },
+  {
+    title: 'Exam Score Prediction',
+    short: 'Exam Score Prediction',
+    image: 'images/03-exam-score.png',
+    question: 'How do exam scores and study habits vary by gender, course, study method and exam difficulty?',
+    tool: 'Power BI',
+    data: 'Student records: scores, study & sleep hours, course, method',
+    insight: 'Scores and study hours split almost evenly across genders (about a third each)'
+  }
+];
