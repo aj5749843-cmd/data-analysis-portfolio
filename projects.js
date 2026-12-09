@@ -40,5 +40,14 @@ window.PROJECTS = [
     tool: 'Power BI',
     data: 'Training program records by sector, program and gender',
     insight: 'Men take 64.84% of programs (53.4K vs 29.0K for women); IT and General Administration lead'
+  },
+  {
+    title: 'Google Trends Keyword Dashboard',
+    short: 'Google Trends',
+    image: 'images/05-google-trends.png',
+    question: 'How does search interest in Data Analyst, Power BI, Python, SQL and Excel change over time, and which related topics are rising?',
+    tool: 'Power BI · Power Query · DAX',
+    data: 'Practice data in Google Trends export format: 5 keywords, 2004–2026, last 7 days, 69 countries, related topics',
+    insight: 'In this practice sample Python overtakes Excel around 2022, and Data engineering is the fastest-rising related topic (+3,400%). Design inspired by The Developer.'
   }
 ];
